@@ -1,0 +1,40 @@
+{
+  "n_corridors_analyzed": 447,
+  "n_historical_gaps_tracked": 2257,
+  "wsf_core_mean_1985_pct": 13.38312321201017,
+  "wsf_core_mean_2015_pct": 81.67939825444519,
+  "wsf_outer_mean_2015_pct": 27.288467290252285,
+  "triple_positive_excess_count": 321,
+  "orthogonal_shares_by_period": {
+    "Early (1985-2000)": {
+      "zip_share_pct": 10.855505158072722,
+      "infill_share_pct": 10.835337239987606,
+      "transverse_share_pct": 72.24486560996887,
+      "nucleation_share_pct": 6.064291991970805
+    },
+    "Full (1985-2022)": {
+      "zip_share_pct": 7.719844620002598,
+      "infill_share_pct": 3.0397539612100277,
+      "transverse_share_pct": 85.84477925946672,
+      "nucleation_share_pct": 3.3956221593206495
+    },
+    "Late (2011-2022)": {
+      "zip_share_pct": 3.724114845634656,
+      "infill_share_pct": 8.397411662902694,
+      "transverse_share_pct": 86.07406646008735,
+      "nucleation_share_pct": 1.8044070313753084
+    },
+    "Middle (2000-2011)": {
+      "zip_share_pct": 4.4313285919497964,
+      "infill_share_pct": 8.605735136484029,
+      "transverse_share_pct": 83.11811463845726,
+      "nucleation_share_pct": 3.8448216331089102
+    }
+  },
+  "fate_regime_counts": {
+    "Regime II: Pinned high-density corridor (PCC)": 318,
+    "Regime I: Isolated canal beads": 122,
+    "Regime III: Lateral unpinning & urban engulfment": 6,
+    "Regime IV: Unconstrained patch expansion": 1
+  }
+}

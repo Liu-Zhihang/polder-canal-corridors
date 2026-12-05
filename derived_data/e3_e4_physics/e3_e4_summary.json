@@ -1,0 +1,69 @@
+{
+  "phase_diagram": {
+    "max_phi_pcc": 0.9815066982389874,
+    "median_lambda_crit": 4.121323096895496
+  },
+  "real_terrain_ablation": {
+    "World_A_Full_Coupled": {
+      "iou": 0.3794476898566118,
+      "f1": 0.5501443695861405,
+      "dike_confinement_share": 0.9796656122910077,
+      "active_area_ha": 22.13
+    },
+    "World_B_No_Polder_Pinning": {
+      "iou": 0.32883569096844395,
+      "f1": 0.49492302653128073,
+      "dike_confinement_share": 0.6366837387964148,
+      "active_area_ha": 31.240000000000002
+    },
+    "World_C_Randomized_Nucleation": {
+      "iou": 0.14522599625568333,
+      "f1": 0.253619803829986,
+      "dike_confinement_share": 0.6038461538461538,
+      "active_area_ha": 13.0
+    },
+    "World_D_Metropolitan_Unpinning": {
+      "iou": 0.2893909920694299,
+      "f1": 0.448880120691656,
+      "dike_confinement_share": 0.5453416149068323,
+      "active_area_ha": 56.35
+    },
+    "Observed_2022": {
+      "dike_confinement_share": 0.5617035546613012,
+      "active_area_ha": 29.82
+    }
+  },
+  "empirical_closure": {
+    "n_gaps_total": 2257,
+    "critical_gap_Lc_m": 599.9999999999999,
+    "interaction_decay_xi_m": 299.99999999999994,
+    "p_max_asymptote": 0.9292239182249102,
+    "zipping_fit_R2": 0.27145329443861865,
+    "lateral_rate_by_agro_tier": {
+      "<35%\n(Urbanized)": {
+        "count": 0,
+        "median": NaN,
+        "mean": NaN,
+        "sem": NaN
+      },
+      "35-55%\n(Transition)": {
+        "count": 2,
+        "median": 0.7316420450556455,
+        "mean": 0.7316420450556455,
+        "sem": 0.7316420450556455
+      },
+      "55-75%\n(Semi-polder)": {
+        "count": 13,
+        "median": 0.0,
+        "mean": 3.7923671736271394,
+        "sem": 1.4351377639083116
+      },
+      ">75%\n(Intact polder)": {
+        "count": 432,
+        "median": 17.783548586422107,
+        "mean": 39.52735503993039,
+        "sem": 2.2450662882443577
+      }
+    }
+  }
+}

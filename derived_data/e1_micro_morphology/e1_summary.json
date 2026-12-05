@@ -1,0 +1,10 @@
+{
+  "n_pcc_evaluated_micro": 432,
+  "median_pcc_bcr_pct": 10.398953369056532,
+  "median_pcc_elongation": 3.507183915180637,
+  "median_pcc_nn_spacing_m": 4.50161094225367,
+  "median_compact_nn_spacing_m": 8.5,
+  "mean_pcc_nematic_S": 0.16594135787621764,
+  "mean_road_nematic_S": 0.0,
+  "median_abs_delta_theta_deg": 32.737181377903504
+}

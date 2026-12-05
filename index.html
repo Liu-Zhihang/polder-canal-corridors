@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Polder-Canal Corridors · Pearl River Delta</title>
+  <link rel="icon" href="data:," />
+  <link rel="preload" as="image" href="assets/sat_prd_overview.jpg" />
+  <link rel="preload" as="image" href="assets/sat_prd_core.jpg" />
+  <link rel="stylesheet" href="assets/vendor/maplibre-gl.css" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- 3D Satellite and Building Stage -->
+  <div class="background-stage" id="background-stage">
+    <div id="mapbox-stage"></div>
+    <canvas id="procedural-stage" aria-hidden="true"></canvas>
+    <div class="vignette-overlay"></div>
+  </div>
+
+  <!-- Navigation Header -->
+  <header class="hud-top">
+    <a href="#act-hero" class="hud-brand">
+      <span class="dot-pulse"></span>
+      <span data-i18n="brand_title">POLDER-CANAL CORRIDORS</span>
+    </a>
+
+    <nav class="hud-nav" id="hud-nav" aria-label="Chapters">
+      <a href="#act-hero" class="nav-link active" data-nav="0" data-i18n="nav_0">00</a>
+      <a href="#act-atlas" class="nav-link" data-nav="1" data-i18n="nav_1">01 · Corridors</a>
+      <a href="#act-anatomy" class="nav-link" data-nav="2" data-i18n="nav_2">02 · Anatomy</a>
+      <a href="#act-evolution" class="nav-link" data-nav="3" data-i18n="nav_3">03 · 1985–2022</a>
+      <a href="#act-pde" class="nav-link" data-nav="4" data-i18n="nav_4">04 · Simulation</a>
+      <a href="#act-phase" class="nav-link" data-nav="5" data-i18n="nav_5">05 · Regimes</a>
+    </nav>
+
+    <button type="button" class="hud-lang" id="btn-lang">中文</button>
+    <div class="scroll-bar" id="scroll-progress-bar"></div>
+  </header>
+
+  <main class="stream">
+
+    <!-- 00 Overview -->
+    <section class="act-track track-hero" id="act-hero" data-act="0">
+      <div class="hero-content">
+        <p class="eyebrow" data-i18n="eyebrow">PEARL RIVER DELTA</p>
+        <h1 data-i18n="hero_h1">Polder-Canal<br/>Corridors</h1>
+        <p class="hero-sub" data-i18n="hero_sub">
+          Urban-density linear settlements emerging along tidal embankments amid intact aquaculture polders.
+        </p>
+
+        <div class="hero-stats">
+          <div><strong>501</strong><span data-i18n="st_1">Corridors</span></div>
+          <div><strong>1.49M</strong><span data-i18n="st_2">Footprints</span></div>
+          <div><strong>4.5 m</strong><span data-i18n="st_3">Clearance</span></div>
+          <div><strong>288 m</strong><span data-i18n="st_4">Zipping Scale</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 01 Corridor Atlas -->
+    <section class="act-track track-atlas" id="act-atlas" data-act="1">
+      <div class="sticky-frame">
+        <div class="atlas-floating-info">
+          <div class="atlas-index">
+            <span id="ex-counter">01 / 12</span>
+            <span class="sep">·</span>
+            <span id="ex-city">Guangzhou · Panyu</span>
+          </div>
+          <h2 id="ex-title">Shawan Mega-Spine</h2>
+          <div class="atlas-inline-metrics">
+            <span><strong id="ex-len">2,335 m</strong> <em data-i18n="m_span">span</em></span>
+            <span><strong id="ex-elong">10.5×</strong> <em>L/W</em></span>
+            <span><strong id="ex-bldgs">348</strong> <em data-i18n="m_bldgs">buildings</em></span>
+            <span><strong id="ex-nn">4.5 m</strong> <em data-i18n="m_gap">spacing</em></span>
+          </div>
+        </div>
+
+        <div class="filmstrip" id="corridor-filmstrip"></div>
+      </div>
+    </section>
+
+    <!-- 02 Cross-Section Split View -->
+    <section class="act-track track-anatomy" id="act-anatomy" data-act="2">
+      <div class="sticky-frame dark-stage">
+        <div class="minimal-top-bar">
+          <div>
+            <span class="sec-num">02</span>
+            <h2 data-i18n="a2_h2">75 m Riparian Confinement</h2>
+          </div>
+          <div class="pill-row" id="curtain-selector-bar"></div>
+        </div>
+
+        <div class="curtain-viewport" id="optical-curtain">
+          <img id="curtain-anat" alt="Footprints and canal blueprint" />
+          <img id="curtain-sat" alt="Zoom-18 satellite" />
+          <div class="curtain-line" id="curtain-handle">
+            <div class="curtain-knob"></div>
+          </div>
+          <span class="curtain-tag left" data-i18n="lbl_sat">SATELLITE · Z18</span>
+          <span class="curtain-tag right" data-i18n="lbl_vec">FOOTPRINTS &amp; POLDERS</span>
+        </div>
+
+        <div class="cliff-strip">
+          <canvas id="canyon-canvas" width="1600" height="150"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 Multi-Decadal Consolidation -->
+    <section class="act-track track-evolution" id="act-evolution" data-act="3">
+      <div class="sticky-frame dark-stage">
+        <div class="minimal-top-bar">
+          <div>
+            <span class="sec-num">03</span>
+            <h2 data-i18n="a3_h2">Longitudinal Consolidation</h2>
+          </div>
+          <div class="evo-readout">
+            <span class="big-year" id="tl-year-big">1985</span>
+            <div class="evo-meta">
+              <span><strong id="tl-bldg-count">17</strong> <em data-i18n="tl_bldg">buildings</em></span>
+              <span><strong id="tl-wsf-pct">13%</strong> <em data-i18n="tl_cov">WSF cover</em></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="evo-canvas-stage">
+          <canvas id="timelapse-canvas" width="1680" height="820"></canvas>
+
+          <div class="evo-mini-chart">
+            <canvas id="tl-sensor-canvas" width="320" height="170"></canvas>
+          </div>
+
+          <div class="evo-legend">
+            <span><i class="dot d-85"></i>1985</span>
+            <span><i class="dot d-00"></i>1985–2000</span>
+            <span><i class="dot d-22"></i>2000–2022</span>
+          </div>
+        </div>
+
+        <div class="timeline-bar">
+          <button type="button" class="pill-btn accent" id="btn-tl-play" data-i18n="btn_pause">❚❚</button>
+          <input type="range" id="tl-slider" min="1985" max="2022" step="0.1" value="1985" />
+          <div class="yr-marks"><span>1985</span><span>2000</span><span>2011</span><span>2022</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04 Bistable Reaction-Diffusion Simulation -->
+    <section class="act-track track-pde" id="act-pde" data-act="4">
+      <div class="sticky-frame dark-stage">
+        <div class="minimal-top-bar">
+          <div>
+            <span class="sec-num">04</span>
+            <h2 data-i18n="a4_h2">Bistable Threshold Pinning</h2>
+          </div>
+          <div class="pde-metrics-inline">
+            <span id="live-regime" class="regime-tag">PINNED CORRIDOR</span>
+            <span><strong id="pde-confine-val">98%</strong> <em data-i18n="pde_conf">dike-locked</em></span>
+          </div>
+        </div>
+
+        <div class="pde-stage-box">
+          <canvas id="pde-canvas" width="1440" height="672" role="img" aria-label="Interactive bistable reaction-diffusion simulation"></canvas>
+          <span class="pde-hint" data-i18n="pde_hint">Drag on canvas to seed settlements or carve new canals</span>
+        </div>
+
+        <!-- Simulation Controls -->
+        <div class="control-bar">
+          <div class="mode-pills">
+            <button type="button" class="pill-btn active" data-world="A" data-i18n="w_a">Pinned</button>
+            <button type="button" class="pill-btn" data-world="B" data-i18n="w_b">No Barrier</button>
+            <button type="button" class="pill-btn" data-world="C" data-i18n="w_c">Random</button>
+            <button type="button" class="pill-btn shock" data-world="D" id="btn-shock" data-i18n="w_d">Shock Δa↓</button>
+          </div>
+
+          <span class="v-div"></span>
+
+          <label class="sl-inline">
+            <span data-i18n="sl_gap">Gap Λ</span>
+            <input type="range" id="sl-gap" min="0.6" max="4.8" step="0.1" value="1.8" />
+            <strong id="val-gap">1.8</strong>
+          </label>
+
+          <label class="sl-inline">
+            <span data-i18n="sl_barrier">Barrier Θ</span>
+            <input type="range" id="sl-barrier" min="-0.40" max="0.44" step="0.02" value="0.24" />
+            <strong id="val-barrier">+0.24</strong>
+          </label>
+
+          <span class="v-div"></span>
+
+          <div class="mode-pills">
+            <button type="button" class="pill-btn active" id="btn-brush-seed" data-i18n="br_seed">Seed</button>
+            <button type="button" class="pill-btn" id="btn-brush-canal" data-i18n="br_canal">Canal</button>
+            <button type="button" class="pill-btn" id="btn-reset" data-i18n="btn_reset">Reset</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05 Corridor Phase Space -->
+    <section class="act-track track-phase" id="act-phase" data-act="5">
+      <div class="sticky-frame dark-stage">
+        <div class="minimal-top-bar">
+          <div>
+            <span class="sec-num">05</span>
+            <h2 data-i18n="a5_h2">447 Corridors in Phase Space</h2>
+          </div>
+          <div class="pill-row" id="regime-filters">
+            <button type="button" class="pill-btn active" data-reg="ALL" data-i18n="rf_all">All (447)</button>
+            <button type="button" class="pill-btn" data-reg="I" data-i18n="rf_1">I · Beads</button>
+            <button type="button" class="pill-btn" data-reg="II" data-i18n="rf_2">II · Pinned</button>
+            <button type="button" class="pill-btn" data-reg="III" data-i18n="rf_3">III · Engulfed</button>
+          </div>
+        </div>
+
+        <div class="phase-stage-box">
+          <canvas id="phase-canvas" width="1560" height="760"></canvas>
+
+          <div class="floating-star-card" id="star-card">
+            <img id="st-preview" src="assets/thumb_PCC-02.jpg" alt="Corridor preview" />
+            <div class="star-meta">
+              <div class="star-head">
+                <strong id="st-code">M0051</strong>
+                <span id="st-regime">II · Pinned</span>
+              </div>
+              <div class="star-sub" id="st-sub">Panyu–Nansha</div>
+              <div class="star-nums">
+                <span><strong id="st-gap">94 m</strong> <em data-i18n="st_lbl_gap">gap</em></span>
+                <span><strong id="st-pol">97%</strong> <em data-i18n="st_lbl_pol">polder</em></span>
+                <span><strong id="st-blt">84%</strong> <em data-i18n="st_lbl_blt">built</em></span>
+              </div>
+              <button type="button" class="pill-btn accent full" id="btn-fly-star" data-i18n="btn_fly">Fly to 3D ↗</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script src="assets/vendor/maplibre-gl.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
